@@ -5,10 +5,15 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    host: true, // bisa diakses dari HP di jaringan yang sama
+    host: true,
     proxy: {
       '/api': 'http://localhost:4000',
       '/uploads': 'http://localhost:4000',
     },
+  },
+
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: true,
   },
 });
