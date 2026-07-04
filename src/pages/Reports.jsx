@@ -182,7 +182,7 @@ export default function Reports() {
       </div>
 
       <div className="panel">
-        <h3>Grafik Pemasukan vs Pengeluaran</h3>
+        <h3>{isPemilik ? 'Grafik Pendapatan vs Pengeluaran' : 'Grafik Pendapatan'}</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={grafik}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0dde6" />
