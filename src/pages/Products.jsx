@@ -109,7 +109,9 @@ export default function Products() {
               ) : filteredList.map((p) => (
                 <tr key={p.id}>
                   <td><span className="tag pink">{p.kode}</span></td>
-                  <td><b>{p.nama}</b></td>
+                  <td>
+                    <b>{p.nama}</b>
+                  </td>
                   <td>{rupiah(p.harga_modal)}</td>
                   <td>
                     {p.stok}
@@ -122,7 +124,9 @@ export default function Products() {
                   <td>
                     <div className="row-actions">
                       <button className="btn btn-ghost btn-sm" onClick={() => buka(p)}>Edit</button>
-                      <button className="btn btn-danger btn-sm" onClick={() => hapus(p.id)}>Hapus</button>
+                      <button className="btn btn-danger btn-sm" onClick={() => hapus(p.id)}>
+                        Hapus
+                      </button>
                     </div>
                   </td>
                 </tr>

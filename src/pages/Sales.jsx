@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useAuth } from '../auth.jsx';
 import api, { rupiah, tanggalID, hariIni, labelMetode, tagMetode } from '../api';
 import Modal from '../components/Modal.jsx';
 
@@ -59,6 +60,8 @@ export default function Sales() {
     api.get('/transactions', { params }).then((r) => setList(r.data));
   };
   useEffect(() => { muat(); }, [dari, sampai, q, metode]);
+  const { user } = useAuth();
+
   useEffect(() => {
     api.get('/services').then((r) => setServices(r.data));
     api.get('/services/categories').then((r) => setCategories(r.data));
@@ -106,11 +109,7 @@ export default function Sales() {
     setHead({ tanggal: hariIni(), nama_pelanggan: '', metode_bayar: 'tunai', keterangan: '' });
     muat();
   };
-  const hapus = async (id) => {
-    if (confirm('Hapus transaksi ini? Stok produk akan dikembalikan.')) {
-      await api.delete(`/transactions/${id}`); muat();
-    }
-  };
+
   const bukaEdit = async (id) => {
     const { data } = await api.get(`/transactions/${id}`);
     setEdit(data);
@@ -138,6 +137,15 @@ export default function Sales() {
   };
 
   const totalPeriode = list.reduce((s, t) => s + Number(t.total), 0);
+
+  const canEditTransaction = (t) => {
+    if (!user) return false;
+    if (Number(t.pengguna_id) !== Number(user.id)) return false;
+    if (user.role === 'kasir') {
+      return t.tanggal === hariIni();
+    }
+    return true;
+  };
 
   return (
     <>
@@ -180,7 +188,7 @@ export default function Sales() {
             <thead>
               <tr>
                 <th>No</th><th>Tanggal</th><th>Pelanggan</th>
-                <th>Metode</th><th>Total</th><th>Kasir</th><th>Aksi</th>
+                <th>Metode</th><th>Total</th><th>Kasir</th><th className="aksi">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -198,10 +206,13 @@ export default function Sales() {
                   </td>
                   <td><b>{rupiah(t.total)}</b></td>
                   <td style={{ fontSize: 13 }}>{t.kasir || '-'}</td>
-                  <td>
-                    <div className="row-actions">
-                      <button className="btn btn-ghost btn-sm" onClick={() => bukaEdit(t.id)}>Edit</button>
-                      <button className="btn btn-danger btn-sm" onClick={() => hapus(t.id)}>Hapus</button>
+                  <td className="aksi">
+                    <div className="row-actions center">
+                      {canEditTransaction(t) ? (
+                        <button className="btn btn-ghost btn-sm" onClick={() => bukaEdit(t.id)}>Edit</button>
+                      ) : (
+                        <span style={{ fontSize: 12 }}>-</span>
+                      )}
                     </div>
                   </td>
                 </tr>

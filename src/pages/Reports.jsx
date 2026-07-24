@@ -162,7 +162,7 @@ export default function Reports() {
           <div className="val">{data.penjualan.jumlah_transaksi}</div>
         </div>
         <div className="stat">
-          <div className="lbl">TOTAL PENDAPATAN</div>
+          <div className="lbl">TOTAL PEMASUKAN</div>
           <div className="val green">{rupiah(data.penjualan.total_pendapatan)}</div>
         </div>
         {isPemilik && data.pengeluaran && (
@@ -182,7 +182,7 @@ export default function Reports() {
       </div>
 
       <div className="panel">
-        <h3>{isPemilik ? 'Grafik Pendapatan vs Pengeluaran' : 'Grafik Pendapatan'}</h3>
+        <h3>{isPemilik ? 'Grafik Pemasukan vs Pengeluaran' : 'Grafik Pemasukan'}</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={grafik}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0dde6" />

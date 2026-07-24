@@ -215,7 +215,9 @@ export default function Services() {
                   <td>
                     <div className="row-actions">
                       <button className="btn btn-ghost btn-sm" onClick={() => buka(s)}>Edit</button>
-                      <button className="btn btn-danger btn-sm" onClick={() => hapus(s.id)}>Hapus</button>
+                      <button className="btn btn-danger btn-sm" onClick={() => hapus(s.id)}>
+                        Hapus
+                      </button>
                     </div>
                   </td>
                 </tr>

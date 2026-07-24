@@ -287,7 +287,9 @@ td code {
 .tag.blue { background: #e5f0ff; color: #2563a8; }
 .tag.purple { background: #f1e7ff; color: #6f42b8; }
 .tag.warn { background: #fef0d8; color: #a86a16; }
-.row-actions { display:flex; gap:6px; }
+.row-actions { display:flex; gap:6px; align-items:center; justify-content:center; width:100%; min-height: 100%; height:100%; }
+.row-actions.center { justify-content:center; }
+.aksi { text-align: center; }
 .empty { text-align:center; padding: 40px; color: var(--muted); font-size: 14px; }
 
 /* ---------- MODAL ---------- */

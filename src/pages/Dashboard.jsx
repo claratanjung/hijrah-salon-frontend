@@ -18,7 +18,7 @@ export default function Dashboard() {
 
   const grafik = d.grafik_harian.map((g) => ({
     hari: tanggalID(g.tgl).slice(0, 6),
-    Pendapatan: Number(g.pemasukan),
+    Pemasukan: Number(g.pemasukan),
     Pengeluaran: Number(g.pengeluaran),
   }));
   const labelPeriode = periode === 'hari'
@@ -47,7 +47,7 @@ export default function Dashboard() {
 
       <div className="cards dashboard-summary">
         <div className="stat">
-          <div className="lbl">PENDAPATAN HARI INI</div>
+          <div className="lbl">PEMASUKAN HARI INI</div>
           <div className="val green">{rupiah(d.pendapatan_hari)}</div>
           <div className="sub">Tanggal {hariIni}</div>
         </div>
@@ -59,7 +59,7 @@ export default function Dashboard() {
           </div>
         )}
         <div className="stat">
-          <div className="lbl">PENDAPATAN BULAN INI</div>
+          <div className="lbl">PEMASUKAN BULAN INI</div>
           <div className="val green">{rupiah(d.pendapatan_bulan)}</div>
           <div className="sub">{awalBulan} s/d {hariIni}</div>
         </div>
@@ -84,7 +84,7 @@ export default function Dashboard() {
               <YAxis tickFormatter={(v) => v / 1000 + 'k'} tick={{ fontSize: 12 }} />
               <Tooltip formatter={(v) => rupiah(v)} />
               <Legend />
-              <Bar dataKey="Pendapatan" fill="#4c9a5e" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="Pemasukan" fill="#4c9a5e" radius={[6, 6, 0, 0]} />
               {isPemilik && (
                 <Bar dataKey="Pengeluaran" fill="#d8447f" radius={[6, 6, 0, 0]} />
               )}
