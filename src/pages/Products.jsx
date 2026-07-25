@@ -94,11 +94,11 @@ export default function Products() {
 
       <div className="panel" style={{ padding: 0 }}>
         <div className="table-wrap">
-          <table>
+          <table className="table-aksi-centered">
             <thead>
               <tr>
                 <th>Kode</th><th>Nama Produk</th><th>Harga Beli</th>
-                <th>Stok</th><th>Expired</th><th>Supplier</th><th>Aksi</th>
+                <th>Stok</th><th>Expired</th><th>Supplier</th><th className="aksi">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -121,7 +121,7 @@ export default function Products() {
                   </td>
                   <td>{p.expired ? p.expired : '-'}</td>
                   <td style={{ fontSize: 13 }}>{p.supplier || '-'}</td>
-                  <td>
+                  <td className="aksi">
                     <div className="row-actions">
                       <button className="btn btn-ghost btn-sm" onClick={() => buka(p)}>Edit</button>
                       <button className="btn btn-danger btn-sm" onClick={() => hapus(p.id)}>

@@ -85,11 +85,11 @@ export default function Purchases() {
 
       <div className="panel" style={{ padding: 0 }}>
         <div className="table-wrap">
-          <table>
+          <table className="table-aksi-centered">
             <thead>
               <tr>
                 <th>No</th><th>Tanggal</th><th>Produk</th><th>Supplier</th>
-                <th>Jumlah</th><th>Harga Satuan</th><th>Total</th><th>Aksi</th>
+                <th>Jumlah</th><th>Harga Satuan</th><th>Total</th><th className="col-aksi">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -104,9 +104,11 @@ export default function Purchases() {
                   <td>{p.jumlah}</td>
                   <td>{rupiah(p.harga_satuan)}</td>
                   <td><b>{rupiah(p.total)}</b></td>
-                  <td>
-                    <button className="btn btn-danger btn-sm"
-                      onClick={() => hapus(p.id)}>Batalkan</button>
+                  <td className="col-aksi">
+                    <div className="row-actions center">
+                      <button className="btn btn-danger btn-sm"
+                        onClick={() => hapus(p.id)}>Batalkan</button>
+                    </div>
                   </td>
                 </tr>
               ))}

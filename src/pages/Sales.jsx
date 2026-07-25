@@ -183,8 +183,8 @@ export default function Sales() {
       </div>
 
       <div className="panel" style={{ padding: 0 }}>
-        <div className="table-wrap">
-          <table>
+          <div className="table-wrap">
+          <table className="table-aksi-centered">
             <thead>
               <tr>
                 <th>No</th><th>Tanggal</th><th>Pelanggan</th>
@@ -211,7 +211,7 @@ export default function Sales() {
                       {canEditTransaction(t) ? (
                         <button className="btn btn-ghost btn-sm" onClick={() => bukaEdit(t.id)}>Edit</button>
                       ) : (
-                        <span style={{ fontSize: 12 }}>-</span>
+                        <span className="aksi-empty" style={{ fontSize: 12 }}>-</span>
                       )}
                     </div>
                   </td>

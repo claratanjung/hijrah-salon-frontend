@@ -92,11 +92,11 @@ export default function Expenses() {
 
       <div className="panel" style={{ padding: 0 }}>
         <div className="table-wrap">
-          <table>
+          <table className="table-aksi-centered">
             <thead>
               <tr>
                 <th>No</th><th>Tanggal</th><th>Kategori</th>
-                <th>Keterangan</th><th>Jumlah</th><th>Aksi</th>
+                <th>Keterangan</th><th>Jumlah</th><th className="col-aksi">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -109,17 +109,27 @@ export default function Expenses() {
                   <td><span className="tag">{labelKat(e.kategori)}</span></td>
                   <td>{e.keterangan || '-'}</td>
                   <td><b>{rupiah(e.jumlah)}</b></td>
-                  <td>
-                    {e.sumber === 'manual' ? (
-                      <div className="row-actions">
-                        <button className="btn btn-ghost btn-sm"
-                          onClick={() => bukaEdit(e)}>Edit</button>
-                        <button className="btn btn-danger btn-sm"
-                          onClick={() => hapus(e.id)}>Hapus</button>
-                      </div>
-                    ) : (
-                      <span className="hint">-</span>
-                    )}
+                  <td className="col-aksi">
+                    <div className="row-actions">
+                      {e.sumber === 'manual' ? (
+                        <>
+                          <button
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => bukaEdit(e)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            className="btn btn-danger btn-sm"
+                            onClick={() => hapus(e.id)}
+                          >
+                            Hapus
+                          </button>
+                        </>
+                      ) : (
+                        <span className="aksi-empty">-</span>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

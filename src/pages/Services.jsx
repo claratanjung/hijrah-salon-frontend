@@ -182,11 +182,11 @@ export default function Services() {
 
       <div className="panel" style={{ padding: 0 }}>
         <div className="table-wrap">
-          <table>
+          <table className="table-aksi-centered">
             <thead>
               <tr>
                 <th>Nama Layanan</th><th>Kategori</th><th>Sub</th><th>Durasi</th>
-                <th>Harga</th><th>Aksi</th>
+                <th>Harga</th><th className="aksi">Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -212,7 +212,7 @@ export default function Services() {
                   <td>{s.sub_kategori ? labelKategori(s.sub_kategori) : '-'}</td>
                   <td>{s.durasi || s.durasi_menit} mnt</td>
                   <td><b>{rupiah(s.harga)}</b></td>
-                  <td>
+                  <td className="aksi">
                     <div className="row-actions">
                       <button className="btn btn-ghost btn-sm" onClick={() => buka(s)}>Edit</button>
                       <button className="btn btn-danger btn-sm" onClick={() => hapus(s.id)}>

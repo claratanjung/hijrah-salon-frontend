@@ -148,9 +148,9 @@ export default function Settings() {
           Akun dibuat dari sini oleh pemilik/admin. Password disimpan dan ditampilkan langsung.
         </p>
         <div className="table-wrap">
-          <table>
+          <table className="table-aksi-centered users-table">
             <thead>
-              <tr><th>No</th><th>Nama</th><th>Email</th><th>Password</th><th>Peran</th><th>Aksi</th></tr>
+              <tr><th>No</th><th>Nama</th><th>Email</th><th>Password</th><th>Peran</th><th className="aksi">Aksi</th></tr>
             </thead>
             <tbody>
               {users.map((u, i) => (
@@ -164,16 +164,17 @@ export default function Settings() {
                       {u.role === 'pemilik' ? 'Pemilik/Admin' : 'Kasir'}
                     </span>
                   </td>
-                  <td>
-                    <div className="row-actions">
+                  <td className="aksi">
+                    <div className="user-actions">
                       <button className="btn btn-ghost btn-sm"
                         onClick={() => { setEdit({ ...u }); setPwBaru(''); }}>
                         Edit
                       </button>
-                      {u.id !== user.id && (
-                        <button className="btn btn-danger btn-sm"
-                          onClick={() => hapusUser(u.id)}>Hapus</button>
-                      )}
+                      <button
+                        className="btn btn-danger btn-sm"
+                        onClick={() => hapusUser(u.id)}
+                        style={u.id === user.id ? { visibility: 'hidden', pointerEvents: 'none' } : {}}
+                      >Hapus</button>
                     </div>
                   </td>
                 </tr>
